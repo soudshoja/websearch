@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "websearch"
+version = "0.1.0"
+description = "Zero-config web search CLI and Python library. No API key required."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Alphia Ventures", email = "soud@alphia.net" }
+]
+keywords = ["search", "web", "cli", "duckduckgo", "brave", "ai", "tool"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Searching",
+    "Environment :: Console",
+]
+dependencies = [
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "responses"]
+
+[project.scripts]
+websearch = "websearch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/soudshoja/websearch"
+Issues = "https://github.com/soudshoja/websearch/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["websearch*"]
